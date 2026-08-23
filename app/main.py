@@ -3,10 +3,15 @@ from sqlalchemy import text
 
 from .database import engine, Base
 from . import models
+from .routers import auth
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI()
+app = FastAPI(
+    title="Osdag Login API"
+)
+
+app.include_router(auth.router)
 
 
 @app.get("/")
